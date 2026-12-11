@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledger · Prototype hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&amp;family=Sora:wght@500;600;700&amp;family=Caveat:wght@600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/ledger.css">
+<link rel="stylesheet" href="shared/ledger-kit.css">
+</head>
+<body>
+<div class="app hub">
+
+  <header class="hub-top">
+    <div class="hub-tags"><i>Design system</i><i>Clickable prototype</i><i>HTML</i></div>
+    <div class="theme" role="radiogroup" aria-label="Theme">
+      <input class="sr" type="radio" name="theme" id="th-light"><label for="th-light">Light</label>
+      <input class="sr" type="radio" name="theme" id="th-dark"><label for="th-dark">Dark</label>
+    </div>
+  </header>
+
+  <section class="hub-hero">
+    <div class="hub-cap">start here
+      <svg width="64" height="34" viewBox="0 0 64 34" fill="none" stroke="#3D4EF5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin:0 0 0 46px"><path d="M4 4c18 2 34 8 50 24M54 28l-1-11M54 28l-12 0"/></svg>
+    </div>
+    <div class="hub-sub">Prototype hub</div>
+    <h1 class="hub-word" style="margin:0">Ledger<span>.</span></h1>
+    <p class="hub-lead">Design system, popups, sign-in and both cabinets in one place. Pick where to go.</p>
+  </section>
+
+  <nav class="hub-grid" aria-label="Sections">
+
+    <a class="hc" href="ui-kit.html">
+      <div class="hc-top"><span class="hc-n">01</span><span class="arrow" aria-hidden="true">↗</span></div>
+      <div class="hc-pv" aria-hidden="true">
+        <div class="mini-row"><span class="mb mb-p mb--sm" style="pointer-events:none">Primary</span><span class="mb mb-s mb--sm" style="pointer-events:none">Secondary</span></div>
+        <div class="mini-row"><span class="tag tag--blue">Funds received</span><span class="tag tag--amber">Review</span><span class="tag tag--green">Completed</span></div>
+        <div class="ic-in is-focus" style="height:34px;display:flex;align-items:center;font-size:12px;color:var(--mute)">Focused field</div>
+      </div>
+      <div>
+        <h2>UI kit</h2>
+        <p>Colours, typography, buttons, fields, chips, tables — every state, hover and focus.</p>
+      </div>
+      <div class="hc-meta"><span class="tag tag--sm">Light + dark</span><span class="tag tag--sm">All states</span></div>
+    </a>
+
+    <a class="hc" href="popups.html">
+      <div class="hc-top"><span class="hc-n">02</span><span class="arrow" aria-hidden="true">↗</span></div>
+      <div class="hc-pv" aria-hidden="true">
+        <div style="display:flex;gap:10px;align-items:flex-start">
+          <div style="flex:1;background:var(--surface);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:6px">
+            <div class="mini-bar" style="width:70%;background:var(--soft2)"></div><div class="mini-bar" style="background:var(--soft)"></div><div class="mini-bar" style="width:55%;background:var(--soft)"></div>
+            <div style="display:flex;gap:5px;justify-content:flex-end;margin-top:4px"><span style="width:34px;height:14px;border-radius:99px;background:var(--soft2)"></span><span style="width:46px;height:14px;border-radius:99px;background:var(--blue)"></span></div>
+          </div>
+          <div style="width:104px;background:var(--surface);border-radius:14px;padding:8px;display:grid;grid-template-columns:repeat(7,1fr);gap:2px">
+            <span style="grid-column:1/-1;height:6px;width:60%;border-radius:9px;background:var(--soft2);margin-bottom:3px"></span>
+            <span style="aspect-ratio:1;border-radius:50%;background:var(--soft)"></span><span style="aspect-ratio:1;border-radius:50%;background:var(--soft)"></span><span style="aspect-ratio:1;border-radius:50%;background:var(--blue)"></span><span style="aspect-ratio:1;background:var(--blue-bg)"></span><span style="aspect-ratio:1;background:var(--blue-bg)"></span><span style="aspect-ratio:1;border-radius:50%;background:var(--blue)"></span><span style="aspect-ratio:1;border-radius:50%;background:var(--soft)"></span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h2>Popups</h2>
+        <p>All 27 dialogs from the cabinets plus the date and range calendar. Open any of them live.</p>
+      </div>
+      <div class="hc-meta"><span class="tag tag--sm">27 dialogs</span><span class="tag tag--sm tag--blue">+ Calendar</span></div>
+    </a>
+
+    <a class="hc" href="console-e/index.html#/login">
+      <div class="hc-top"><span class="hc-n">03</span><span class="arrow" aria-hidden="true">↗</span></div>
+      <div class="hc-pv" aria-hidden="true">
+        <div style="display:flex;align-items:center;gap:8px"><span style="width:26px;height:26px;border-radius:9px;background:var(--blk);color:#fff;font:700 13px 'Sora',sans-serif;display:flex;align-items:center;justify-content:center">L<span style="color:#7C8CFF">.</span></span><div class="mini-bar" style="width:46%;background:var(--soft2)"></div></div>
+        <div class="ic-in" style="height:30px;display:flex;align-items:center;font-size:11px;color:var(--mute)">omar.haddad@operator.example</div>
+        <div class="ic-in" style="height:30px;display:flex;align-items:center;font-size:11px;color:var(--mute)">••••••••••</div>
+        <span class="mb mb-p mb--sm" style="pointer-events:none;justify-content:center;width:100%;box-sizing:border-box">Continue</span>
+      </div>
+      <div>
+        <h2>Sign-in</h2>
+        <p>Sign in, two-step verification, password reset and account activation.</p>
+      </div>
+      <div class="hc-meta"><span class="tag tag--sm">8 screens</span><span class="tag tag--sm tag--blue">MFA</span></div>
+    </a>
+
+    <a class="hc hc--dark" href="console-e/index.html#/overview">
+      <div class="hc-top"><span class="hc-n">04</span><span class="arrow" aria-hidden="true">↗</span></div>
+      <div class="hc-pv" aria-hidden="true">
+        <div class="mini-row"><span class="mini-dot"></span><span class="mini-bar" style="flex:1"></span><span class="tag tag--sm" style="background:rgba(255,193,90,0.2);color:#FFC15A">Attention</span></div>
+        <div class="mini-row"><span class="mini-dot"></span><span class="mini-bar" style="flex:1;width:80%"></span><span class="tag tag--sm tag--pink">Critical</span></div>
+        <div class="mini-row"><span class="mini-dot"></span><span class="mini-bar" style="flex:1;width:60%"></span><span class="tag tag--sm tag--green">OK</span></div>
+      </div>
+      <div>
+        <h2>Operator dashboard</h2>
+        <p>Operator console: transfers, approvals, compliance, treasury, administration.</p>
+      </div>
+      <div class="hc-meta"><span class="tag tag--sm" style="background:rgba(255,255,255,0.14);color:#fff">29 pages</span><span class="tag tag--sm" style="background:rgba(255,255,255,0.14);color:#fff">Operator view</span></div>
+    </a>
+
+    <a class="hc hc--blue" href="console-e/index.html#/cabinet">
+      <div class="hc-top"><span class="hc-n">05</span><span class="arrow" aria-hidden="true">↗</span></div>
+      <div class="hc-pv" aria-hidden="true">
+        <div class="mini-row"><span class="mini-dot"></span><span class="mini-bar" style="flex:1"></span><span class="tag tag--sm" style="background:rgba(255,255,255,0.22);color:#fff">Sent</span></div>
+        <div class="mini-row"><span class="mini-dot"></span><span class="mini-bar" style="flex:1;width:75%"></span><span class="tag tag--sm" style="background:rgba(255,255,255,0.22);color:#fff">Paid</span></div>
+        <div class="mini-row"><span class="mini-dot"></span><span class="mini-bar" style="flex:1;width:55%"></span><span class="tag tag--sm" style="background:rgba(255,255,255,0.22);color:#fff">Review</span></div>
+      </div>
+      <div>
+        <h2>Bank dashboard</h2>
+        <p>The same system through the bank’s eyes: its own transfers, exports and users.</p>
+      </div>
+      <div class="hc-meta"><span class="tag tag--sm" style="background:rgba(255,255,255,0.2);color:#fff">5 pages + settings</span><span class="tag tag--sm" style="background:rgba(255,255,255,0.2);color:#fff">Bank view</span></div>
+    </a>
+
+  </nav>
+
+  <footer class="hub-foot">
+    <span>Previous clickable prototype: <a class="lnk" href="legacy/index.html">legacy</a></span>
+  </footer>
+</div>
+<script src="shared/ledger-theme.js"></script>
+</body>
+</html>

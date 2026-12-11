@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledger · UI kit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&amp;family=Sora:wght@500;600;700&amp;family=Caveat:wght@600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/ledger.css">
+<link rel="stylesheet" href="shared/ledger-kit.css">
+</head>
+<body>
+<div class="app doc">
+
+  <!-- ===== sidebar ===== -->
+  <aside class="panel doc-aside" aria-label="Page navigation">
+    <div>
+      <a class="doc-logo" href="index.html">Ledger<span>.</span></a>
+      <a class="doc-back" href="index.html">← Prototype hub</a>
+    </div>
+    <nav style="display:flex;flex-direction:column;gap:4px" id="toc">
+      <div class="nv-h">UI kit</div>
+      <a class="nv on" href="#colors">Colours</a>
+      <a class="nv" href="#type">Typography</a>
+      <a class="nv" href="#shape">Radius &amp; shadow</a>
+      <a class="nv" href="#buttons">Buttons</a>
+      <a class="nv" href="#fields">Fields</a>
+      <a class="nv" href="#controls">Controls</a>
+      <a class="nv" href="#chips">Chips &amp; tags</a>
+      <a class="nv" href="#nav">Navigation</a>
+      <a class="nv" href="#cards">Cards</a>
+      <a class="nv" href="#table">Table</a>
+      <a class="nv" href="#feedback">Feedback</a>
+    </nav>
+    <div style="margin-top:auto;display:flex;flex-direction:column;gap:12px">
+      <a class="nv" href="popups.html" style="padding:9px 14px;font-size:13px">Popups<span class="nv-c" style="background:transparent;color:var(--mute)">↗</span></a>
+      <div class="theme" role="radiogroup" aria-label="Theme">
+        <input class="sr" type="radio" name="theme" id="th-light"><label for="th-light">Light</label>
+        <input class="sr" type="radio" name="theme" id="th-dark"><label for="th-dark">Dark</label>
+      </div>
+    </div>
+  </aside>
+
+  <main class="doc-main">
+
+    <header class="doc-hero">
+      <span class="cap">design system</span>
+      <h1>UI kit</h1>
+      <p>Everything the Operator console and the Bank cabinet are built from: colour tokens, type, buttons, fields, chips, tables and feedback — each with its hover, focus, active and disabled states. Switch the theme in the sidebar to check dark mode.</p>
+    </header>
+
+    <div class="note" style="margin:-8px 0 0">
+      <span><b>How to read the state grids</b>Hover, Focus and Active columns are pinned with helper classes (<code>.is-hover</code>, <code>.is-focus</code>, <code>.is-active</code>) so you can see them side by side. Every real control on this page also reacts to your mouse and keyboard.</span>
+    </div>
+
+    <!-- ===================== COLOURS ===================== -->
+    <section class="doc-sec" id="colors">
+      <h2>Colours <small>CSS variables on <code>.app</code> · values update with the theme</small></h2>
+      <p>One neutral scale, one brand blue and four semantic tones. Each tone has a strong colour for text and a soft background for chips and notices.</p>
+      <div class="panel doc-card">
+        <h3>Surfaces &amp; lines</h3>
+        <div class="sw-grid" id="sw-surface"></div>
+        <h3>Text</h3>
+        <div class="sw-grid" id="sw-text"></div>
+        <h3>Brand</h3>
+        <div class="sw-grid" id="sw-brand"></div>
+        <h3>Semantic tones <small>text colour / soft background</small></h3>
+        <div class="sw-grid" id="sw-tone"></div>
+        <h3>Page glow <small>background of every page</small></h3>
+        <div class="sw-grid" id="sw-glow"></div>
+      </div>
+    </section>
+
+    <!-- ===================== TYPE ===================== -->
+    <section class="doc-sec" id="type">
+      <h2>Typography <small>Sora · Onest · Caveat</small></h2>
+      <p>Sora carries headings and big numbers, Onest carries everything you read, Caveat is reserved for hand-written annotations on marketing-style screens.</p>
+      <div class="doc-grid c3">
+        <div class="ff"><div class="ff-aa d" style="font-weight:700">Aa</div><div class="ff-n d">Sora · 500 / 600 / 700</div><div class="ff-u">Headings, big numbers, wordmark, uppercase section titles.</div><div class="ff-g d">ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789</div></div>
+        <div class="ff"><div class="ff-aa" style="font-family:Onest,sans-serif;font-weight:500">Aa</div><div class="ff-n">Onest · 400 / 500 / 600 / 700</div><div class="ff-u">Interface text, tables, forms, buttons. Tabular numbers in tables.</div><div class="ff-g">abcdefghijklmnopqrstuvwxyz 0123456789</div></div>
+        <div class="ff"><div class="ff-aa" style="font-family:Caveat,cursive;font-weight:600;color:var(--blue)">Aa</div><div class="ff-n">Caveat · 600</div><div class="ff-u">Hand-written notes in blue, rotated −4°. Used rarely.</div><div class="ff-g" style="font-family:Caveat,cursive;font-size:20px">Almost there, just one more step</div></div>
+      </div>
+      <div class="panel doc-card" id="ty"></div>
+    </section>
+
+    <!-- ===================== SHAPE ===================== -->
+    <section class="doc-sec" id="shape">
+      <h2>Radius &amp; shadow</h2>
+      <p>The bigger the container, the rounder it is. Interactive elements are either 14 px fields or full pills.</p>
+      <div class="panel doc-card">
+        <h3>Radius</h3>
+        <div class="doc-grid c4" id="rad"></div>
+        <h3>Elevation</h3>
+        <div class="stage" id="shd" style="gap:20px"></div>
+      </div>
+    </section>
+
+    <!-- ===================== BUTTONS ===================== -->
+    <section class="doc-sec" id="buttons">
+      <h2>Buttons</h2>
+      <p>Pill-shaped. Primary is blue with a glow, Secondary is a quiet grey, Danger is for rejects and stops. Three sizes: Large 54 (auth), Medium 42 (dialogs, pages), Small 36 (toolbars, calendar).</p>
+      <div class="panel doc-card"><div class="sg" id="g-btn"></div></div>
+      <div class="panel doc-card"><h3>Small helpers</h3><div class="sg" id="g-btn2"></div></div>
+    </section>
+
+    <!-- ===================== FIELDS ===================== -->
+    <section class="doc-sec" id="fields">
+      <h2>Fields</h2>
+      <p>Soft grey fill, no border until focus. Focus turns the field white (surface) with a blue border and a 3–4 px blue halo. Errors swap the halo to pink and put the message under the field.</p>
+
+      <div class="panel doc-card">
+        <h3>Input · large <small>52 px · sign-in &amp; auth screens (<code>.au-fi</code>)</small></h3>
+        <div class="doc-grid c4" id="f-large"></div>
+      </div>
+
+      <div class="panel doc-card">
+        <h3>Input · medium <small>40 px · dialogs and settings (<code>.ic-in</code>)</small></h3>
+        <div class="doc-grid c3" id="f-med"></div>
+      </div>
+
+      <div class="panel doc-card">
+        <h3>Select <small>(<code>.sel</code>)</small></h3>
+        <div class="doc-grid c3" id="f-sel"></div>
+      </div>
+
+      <div class="panel doc-card">
+        <h3>Textarea &amp; date field</h3>
+        <div class="doc-grid c3" id="f-misc"></div>
+        <div class="spec">The calendar icon opens the date picker (single date or range). Try both fields — the full calendar spec and every state is on the <a class="lnk" href="popups.html#calendar">Popups page</a>.</div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTROLS ===================== -->
+    <section class="doc-sec" id="controls">
+      <h2>Controls</h2>
+      <p>Checkboxes are round (the system’s signature). Radios and switches follow the same blue.</p>
+      <div class="panel doc-card"><div class="sg sg--6" id="g-ctl"></div></div>
+    </section>
+
+    <!-- ===================== CHIPS ===================== -->
+    <section class="doc-sec" id="chips">
+      <h2>Chips &amp; tags</h2>
+      <p>Status chips are pill-shaped with a soft tone background. The tone — not the wording — tells severity: neutral = waiting, blue = in motion, amber = attention, pink = critical, green = done, violet = needs another person.</p>
+      <div class="panel doc-card">
+        <h3>Status chips <small>(<code>.tag</code>)</small></h3>
+        <div class="dsk" id="tags"></div>
+        <h3>With dot</h3>
+        <div class="dsk">
+          <span class="tag"><i></i>Awaiting funds</span><span class="tag tag--blue"><i></i>Payout sent</span><span class="tag tag--amber"><i></i>Compliance review</span><span class="tag tag--pink"><i></i>Under investigation</span><span class="tag tag--green"><i></i>Completed</span><span class="tag tag--violet"><i></i>Needs approval</span>
+        </div>
+        <h3>Small · counters · icon tiles</h3>
+        <div class="dsk" style="align-items:center;gap:12px">
+          <span class="tag tag--sm tag--amber">Attention</span><span class="tag tag--sm tag--pink">Critical</span>
+          <span class="nv-c">3</span><span class="bdg">6</span><span class="bdg" style="padding:0 9px">6 new</span>
+          <span class="ico-tile">✓</span><span class="ico-tile ico-tile--amber">?</span><span class="ico-tile ico-tile--pink">!</span><span class="ico-tile ico-tile--green">↓</span><span class="ico-tile ico-tile--violet">✓</span>
+        </div>
+        <h3>Filter chips <small>(<code>.filter</code>)</small></h3>
+        <div class="sg sg--4" id="g-filter"></div>
+      </div>
+    </section>
+
+    <!-- ===================== NAV ===================== -->
+    <section class="doc-sec" id="nav">
+      <h2>Navigation</h2>
+      <p>Sidebar items, tabs and the theme switch.</p>
+      <div class="doc-grid c2">
+        <div class="panel doc-card">
+          <h3>Sidebar item <small>(<code>.nv</code>)</small></h3>
+          <div class="sg sg--4" id="g-nav" style="grid-template-columns:100px repeat(1,minmax(0,1fr))"></div>
+        </div>
+        <div class="panel doc-card">
+          <h3>Tabs &amp; segmented</h3>
+          <div class="au-tabs" style="max-width:380px"><a class="au-tab on" href="#nav" onclick="return false">Sign in</a><a class="au-tab" href="#nav" onclick="return false">Activate account</a></div>
+          <div class="au-tabs" style="max-width:380px"><a class="au-tab" href="#nav" onclick="return false">Hover</a><a class="au-tab is-hover" href="#nav" onclick="return false">Hover (pinned)</a><a class="au-tab is-focus" href="#nav" onclick="return false">Focus</a></div>
+          <div class="spec">Tabs: default text is <code>--mute</code>, hover darkens and fills <code>--soft2</code>, active is a raised surface pill.</div>
+          <h3 style="margin-top:6px">Steps &amp; avatar</h3>
+          <div style="display:flex;gap:18px;align-items:center"><div class="au-steps"><i class="on"></i><i class="on"></i><i></i></div><span class="au-av">OH</span><span class="au-av" style="width:30px;height:30px;font-size:11px">DO</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CARDS ===================== -->
+    <section class="doc-sec" id="cards">
+      <h2>Cards &amp; panels</h2>
+      <p>Panels are white 28 px containers with a soft blue shadow. Stat cards are 26 px; one dark card per row draws the eye to the queue that needs the operator now.</p>
+      <div class="stage" style="padding:22px;gap:16px;flex-wrap:nowrap" id="cards-stage">
+        <a class="card" href="#cards" onclick="return false" style="flex:1 1 0;min-width:0;box-sizing:border-box;padding:20px;border-radius:26px;display:flex;flex-direction:column;gap:4px;background:var(--blk);color:#fff;box-shadow:0 16px 36px rgba(13,13,16,0.28)">
+          <div style="display:flex;align-items:center;gap:10px"><span class="ico-tile" style="background:rgba(255,255,255,0.14);color:#fff">✓</span><span class="d" style="font-size:12px;font-weight:600;line-height:1.3;flex:1">Approvals<br>for me</span><span class="arrow">↗</span></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:20px"><span class="d" style="font-size:42px;font-weight:600;letter-spacing:-0.04em;line-height:1">3</span><span class="tag tag--sm" style="background:rgba(255,193,90,0.2);color:#FFC15A">Attention</span></div>
+        </a>
+        <a class="card" href="#cards" onclick="return false" style="flex:1 1 0;min-width:0;box-sizing:border-box;padding:20px;border-radius:26px;display:flex;flex-direction:column;gap:4px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow)">
+          <div style="display:flex;align-items:center;gap:10px"><span class="ico-tile ico-tile--amber">?</span><span class="d" style="font-size:12px;font-weight:600;line-height:1.3;flex:1">Unmatched<br>movements</span><span class="arrow" style="background:var(--soft)">↗</span></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:20px"><span class="d" style="font-size:42px;font-weight:600;letter-spacing:-0.04em;line-height:1">5</span><span class="tag tag--sm tag--amber">Attention</span></div>
+        </a>
+        <a class="card" href="#cards" onclick="return false" style="flex:1 1 0;min-width:0;box-sizing:border-box;padding:20px;border-radius:26px;display:flex;flex-direction:column;gap:4px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow)">
+          <div style="display:flex;align-items:center;gap:10px"><span class="ico-tile ico-tile--pink">!</span><span class="d" style="font-size:12px;font-weight:600;line-height:1.3;flex:1">Investigations</span><span class="arrow" style="background:var(--soft)">↗</span></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:20px"><span class="d" style="font-size:42px;font-weight:600;letter-spacing:-0.04em;line-height:1">2</span><span class="tag tag--sm tag--pink">Critical</span></div>
+        </a>
+        <a class="card" href="#cards" onclick="return false" style="flex:1 1 0;min-width:0;box-sizing:border-box;padding:20px;border-radius:26px;display:flex;flex-direction:column;gap:4px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow)">
+          <div style="display:flex;align-items:center;gap:10px"><span class="ico-tile ico-tile--green">↓</span><span class="d" style="font-size:12px;font-weight:600;line-height:1.3;flex:1">Completed<br>today</span><span class="arrow" style="background:var(--soft)">↗</span></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:20px"><span class="d" style="font-size:42px;font-weight:600;letter-spacing:-0.04em;line-height:1">48</span><span class="tag tag--sm tag--green">On track</span></div>
+        </a>
+      </div>
+      <div class="doc-grid c2">
+        <div class="panel doc-card">
+          <div style="display:flex;align-items:center;gap:10px"><span class="ttl">Reserves</span><a class="pill-s" href="#cards" onclick="return false">All accounts →</a></div>
+          <div class="arow"><span class="ico-tile ico-tile--green" style="width:26px;height:26px">●</span><span style="font-weight:600;font-size:13px">GCB · AED</span><span style="margin-left:auto;font-weight:600;font-size:13px;font-variant-numeric:tabular-nums">5,420,000.00</span><span class="tag tag--sm tag--green">Healthy</span></div>
+          <div class="arow"><span class="ico-tile ico-tile--amber" style="width:26px;height:26px">●</span><span style="font-weight:600;font-size:13px">HPB · HKD</span><span style="margin-left:auto;font-weight:600;font-size:13px;font-variant-numeric:tabular-nums">3,350,000.00</span><span class="tag tag--sm tag--amber">Low</span></div>
+          <div class="arow"><span class="ico-tile ico-tile--pink" style="width:26px;height:26px">●</span><span style="font-weight:600;font-size:13px">DRB · AED</span><span style="margin-left:auto;font-weight:600;font-size:13px;font-variant-numeric:tabular-nums">150,000.00</span><span class="tag tag--sm tag--pink">Stale</span></div>
+          <div class="spec">Panel (<code>.panel</code>) + section title (<code>.ttl</code>) + row (<code>.arow</code>, hover darkens to <code>--soft2</code>).</div>
+        </div>
+        <div class="panel doc-card">
+          <div class="ttl">Link pills</div>
+          <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+            <a class="pill" href="#cards" onclick="return false" style="margin:0">Open queue</a>
+            <a class="pill-s" href="#cards" onclick="return false" style="margin:0">View all →</a>
+            <span class="arrow" style="background:var(--soft)">↗</span>
+          </div>
+          <div class="ttl" style="margin-top:6px">Dark callout</div>
+          <div style="background:var(--blk);color:#fff;border-radius:26px;padding:22px 24px;display:flex;flex-direction:column;gap:6px;box-shadow:0 22px 50px rgba(13,13,16,0.25)">
+            <span style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.6)">Net position</span>
+            <span class="d" style="font-size:34px;font-weight:600;letter-spacing:-0.04em">712.82K <small style="font-size:14px;color:rgba(255,255,255,0.6);font-weight:500">AED</small></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TABLE ===================== -->
+    <section class="doc-sec" id="table">
+      <h2>Table</h2>
+      <p>56 px rows, 40 px header, hairline dividers, tabular numbers right-aligned. Row hover fills <code>--soft</code>.</p>
+      <div class="panel doc-card" style="overflow-x:auto">
+        <table class="t t--r"><thead><tr>
+          <th scope="col" style="width:21%;text-align:left;padding-left:0">Transfer</th><th scope="col">Created</th><th scope="col">Route</th><th scope="col">Receive</th><th scope="col" style="padding-right:0">State</th></tr></thead><tbody>
+          <tr class="row"><td style="padding-left:0;font-weight:600"><a href="#table" onclick="return false">TR-26-004214</a></td><td style="color:var(--mute)">3 min ago</td><td style="color:var(--ink2)">GCB → HPB</td><td style="font-weight:600">210,716.60 HKD</td><td style="padding-right:0"><span class="tag">Awaiting funds</span></td></tr>
+          <tr class="row"><td style="padding-left:0;font-weight:600"><a href="#table" onclick="return false">TR-26-004212</a></td><td style="color:var(--mute)">26 min ago</td><td style="color:var(--ink2)">GCB → HPB</td><td style="font-weight:600">23,584.09 HKD</td><td style="padding-right:0"><span class="tag tag--amber">Compliance review</span></td></tr>
+          <tr class="row"><td style="padding-left:0;font-weight:600"><a href="#table" onclick="return false">TR-26-004211</a></td><td style="color:var(--mute)">34 min ago</td><td style="color:var(--ink2)">GCB → HPB</td><td style="font-weight:600">194,043.83 HKD</td><td style="padding-right:0"><span class="tag tag--blue">Funds received</span></td></tr>
+          <tr class="row"><td style="padding-left:0;font-weight:600"><a href="#table" onclick="return false">TR-26-004206</a></td><td style="color:var(--mute)">2 h ago</td><td style="color:var(--ink2)">HPB → GCB</td><td style="font-weight:600">305,218.44 AED</td><td style="padding-right:0"><span class="tag tag--pink">Under investigation</span></td></tr>
+          <tr class="row"><td style="padding-left:0;font-weight:600"><a href="#table" onclick="return false">TR-26-004198</a></td><td style="color:var(--mute)">5 h ago</td><td style="color:var(--ink2)">GCB → HPB</td><td style="font-weight:600">88,100.00 HKD</td><td style="padding-right:0"><span class="tag tag--green">Completed</span></td></tr>
+        </tbody></table>
+      </div>
+    </section>
+
+    <!-- ===================== FEEDBACK ===================== -->
+    <section class="doc-sec" id="feedback">
+      <h2>Feedback</h2>
+      <p>Notices sit inside dialogs and pages; toasts confirm an action in the bottom-right corner for a few seconds.</p>
+      <div class="doc-grid c2">
+        <div class="panel doc-card">
+          <h3>Notices</h3>
+          <div class="note"><span><b>Second approval required</b>The action takes effect after a second employee approves it in Approvals.</span></div>
+          <div class="note note--green"><span><b>Saved</b>Your preferences were updated.</span></div>
+          <div class="note note--amber"><span><b>Balance is stale</b>The last statement arrived 3 hours ago.</span></div>
+          <div class="note note--pink"><span><b>Limit exceeded</b>The amount is above the per-transfer limit of 500,000 AED.</span></div>
+          <div class="au-note-b">✓ Link sent — check your mailbox</div>
+        </div>
+        <div class="panel doc-card">
+          <h3>Toast</h3>
+          <div><div class="toast static">Request sent for second approval.</div></div>
+          <div class="spec"><button class="mb mb-s mb--sm" type="button" id="toast-try">Show live toast</button></div>
+          <h3 style="margin-top:6px">Dropdown panel <small>(<code>.dd-panel</code>)</small></h3>
+          <div class="dd-panel" style="width:min(100%,360px)">
+            <div class="dd-label">Approvals · 3</div>
+            <a class="dd-item" href="#feedback" onclick="return false"><span class="ico-tile ico-tile--violet">✓</span><span style="display:flex;flex-direction:column;gap:2px;line-height:1.3"><span style="font-weight:600;color:var(--ink)">Release hold on TR-26-004204</span><span style="font-size:11px;color:var(--mute);font-weight:500">Daniel Okafor · 9 min ago</span></span></a>
+            <a class="dd-item" href="#feedback" onclick="return false"><span class="ico-tile ico-tile--violet">✓</span><span style="display:flex;flex-direction:column;gap:2px;line-height:1.3"><span style="font-weight:600;color:var(--ink)">Register rebalancing RB-0014</span><span style="font-size:11px;color:var(--mute);font-weight:500">Omar Haddad · 22 min ago</span></span></a>
+          </div>
+        </div>
+      </div>
+      <div class="panel doc-card">
+        <h3>Dialog anatomy <small>all 27 dialogs and the calendar are on the <a class="lnk" href="popups.html">Popups page</a></small></h3>
+        <div class="stage" style="justify-content:center;background:rgba(13,13,30,0.45)">
+          <div class="mdl" style="width:min(520px,100%)" role="presentation">
+            <div class="mdl-h"><span>Request top-up</span><button type="button" aria-label="Close">×</button></div>
+            <div class="mdl-b">
+              <div class="mi">Ask the sending bank to pay the missing amount within the funds wait limit.</div>
+              <label class="fld"><span class="fl">Reason</span><textarea rows="3" placeholder="Basis for the action…"></textarea><span class="fh">Recorded in the event history and the activity log</span></label>
+            </div>
+            <div class="mdl-f"><a href="#feedback" onclick="return false" class="mb mb-s">Cancel</a><a href="#feedback" onclick="return false" class="mb mb-p dis">Send request</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="shared/ledger-calendar.js"></script>
+<script src="shared/ledger-theme.js"></script>
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var app = document.querySelector('.app');
+
+  /* ---------- helpers ---------- */
+  var ST = ['', 'is-hover', 'is-focus', 'is-active', 'DIS'];
+  var STH = ['Default', 'Hover', 'Focus', 'Active', 'Disabled'];
+  function grid(id, head, rows, dis) {
+    var h = '<div></div>' + head.map(function (x) { return '<div class="sg-h">' + x + '</div>'; }).join('');
+    rows.forEach(function (r) {
+      h += '<div class="sg-l">' + r[0] + '<small>' + (r[1] || '') + '</small></div>';
+      ST.forEach(function (s) { h += '<div class="sg-c">' + r[2](s === 'DIS' ? (r[3] || 'is-dis') : s) + '</div>'; });
+    });
+    $(id).innerHTML = h;
+  }
+  var ARR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  var MAIL = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg>';
+  var LOCK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+  var BELL = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--ink)"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>';
+  var CHEV = '<svg class="sel-ch" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  var CHK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
+  function cls(b, s) { return b + (s ? ' ' + s : ''); }
+  function noClick(t) { return t; }
+
+  /* ---------- colours ---------- */
+  var TOK = {
+    '#sw-surface': [['surface', 'Panels, cards, dialogs'], ['soft', 'Fields, segments, chips bg'], ['soft2', 'Hover on soft, tracks'], ['line', 'Dividers, borders']],
+    '#sw-text': [['ink', 'Headings, values'], ['ink2', 'Body text, labels'], ['mute', 'Secondary text'], ['mute2', 'Placeholders, hints']],
+    '#sw-brand': [['blue', 'Primary actions, links, focus'], ['blue-bg', 'Focus halo, active chip'], ['blk', 'Dark cards, tooltips']],
+    '#sw-tone': [['green', 'Success · text'], ['green-bg', 'Success · bg'], ['amber', 'Attention · text'], ['amber-bg', 'Attention · bg'], ['pink', 'Critical · text'], ['pink-bg', 'Critical · bg'], ['violet', 'Needs approval · text'], ['violet-bg', 'Needs approval · bg'], ['pink-dot', 'Chart / marker'], ['amber-dot', 'Chart / marker']],
+    '#sw-glow': [['glow-a', 'Warm glow, top-right'], ['glow-b', 'Blue glow, top-centre'], ['glow-c', 'Violet glow, bottom-left']]
+  };
+  function toHex(v) {
+    var m = v.match(/rgba?\(([^)]+)\)/); if (!m) return v.toUpperCase();
+    var p = m[1].split(',').map(function (x) { return parseFloat(x); });
+    if (p.length === 4 && p[3] < 1) return 'rgba(' + p.map(function (x, i) { return i < 3 ? Math.round(x) : x; }).join(', ') + ')';
+    return '#' + p.slice(0, 3).map(function (x) { return ('0' + Math.round(x).toString(16)).slice(-2); }).join('').toUpperCase();
+  }
+  function colours() {
+    Object.keys(TOK).forEach(function (sel) {
+      $(sel).innerHTML = TOK[sel].map(function (t) {
+        return '<div class="swatch"><div class="swatch-c" style="background:var(--' + t[0] + ')"></div><b>--' + t[0] + '</b><span data-v="' + t[0] + '"></span><em>' + t[1] + '</em></div>';
+      }).join('');
+    });
+    setTimeout(values, 30);
+  }
+  function values() {
+    var cs = getComputedStyle(app);
+    document.querySelectorAll('[data-v]').forEach(function (e) { e.textContent = toHex(cs.getPropertyValue('--' + e.dataset.v).trim()); });
+  }
+  colours();
+  document.addEventListener('ledger:theme', function () { setTimeout(values, 60); });
+  if (window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { setTimeout(values, 60); });
+
+  /* ---------- typography ---------- */
+  var TY = [
+    ['Wordmark', 'Sora 700 · 26 / −0.04em', '<span class="d" style="font-size:26px;font-weight:700;letter-spacing:-0.04em">Ledger<span style="color:var(--blue)">.</span></span>'],
+    ['Display', 'Sora 700 · 40 / −0.045em', '<span class="d" style="font-size:40px;font-weight:700;letter-spacing:-0.045em;line-height:1.05">Welcome back</span>'],
+    ['Page title H1', 'Sora 700 · 32 / −0.04em', '<span class="au-h">Welcome back</span>'],
+    ['Big number', 'Sora 600 · 42 / −0.04em', '<span class="d" style="font-size:42px;font-weight:600;letter-spacing:-0.04em;line-height:1">712.82K</span>'],
+    ['Dialog title H2', 'Sora 600 · 18 / −0.01em', '<span class="d" style="font-size:18px;font-weight:600;letter-spacing:-0.01em">Release hold on TR-26-004204</span>'],
+    ['Section title', 'Sora 700 · 14 · caps +0.03em', '<span class="ttl">Work queues</span>'],
+    ['Card label', 'Sora 600 · 12 / −0.01em', '<span class="d" style="font-size:12px;font-weight:600;letter-spacing:-0.01em">Unmatched movements</span>'],
+    ['Nav item', 'Onest 500 · 13.5 (active 600)', '<span style="font-size:13.5px;font-weight:500">Transfers &nbsp;</span><span style="font-size:13.5px;font-weight:600">Overview</span>'],
+    ['Body', 'Onest 400 · 13 / 1.55', '<span style="font-size:13px;line-height:1.55;color:var(--mute)">After approval the payout order is sent to the receiving bank at once.</span>'],
+    ['Body strong · field label', 'Onest 600 · 12.5–13', '<span class="fl">Basis for release</span>'],
+    ['Table header', 'Onest 500 · 11', '<span style="font-size:11px;font-weight:500;color:var(--mute)">Transfer &nbsp; Created &nbsp; Route</span>'],
+    ['Caption · hint', 'Onest 400 · 11.5', '<span class="fh">Recorded in the event history and the activity log</span>'],
+    ['Overline', 'Onest 700 · 10 · caps +0.08em', '<span class="nv-h" style="padding:0">Operations</span>'],
+    ['Chip', 'Onest 600 · 11', '<span class="tag tag--blue">Funds received</span>'],
+    ['Handwritten note', 'Caveat 600 · 25', '<span style="font:600 25px Caveat,cursive;color:var(--blue)">start here</span>']
+  ];
+  $('#ty').innerHTML = TY.map(function (r) { return '<div class="ty-row"><div class="ty-meta"><b>' + r[0] + '</b>' + r[1] + '</div><div>' + r[2] + '</div></div>'; }).join('');
+
+  /* ---------- radius & shadow ---------- */
+  $('#rad').innerHTML = [[10, 'Icon tile'], [14, 'Field, select'], [16, 'List item, notice'], [18, 'Table row'], [24, 'Dropdown, calendar'], [26, 'Stat card'], [28, 'Panel, dialog'], [36, 'Auth card']].map(function (r) {
+    return '<div style="display:flex;flex-direction:column;gap:8px"><div class="rad-box" style="border-radius:' + r[0] + 'px">' + r[0] + ' px</div><span class="spec"><b style="color:var(--ink)">' + r[1] + '</b></span></div>';
+  }).join('') + '<div style="display:flex;flex-direction:column;gap:8px"><div class="rad-box" style="border-radius:999px">pill</div><span class="spec"><b style="color:var(--ink)">Buttons, chips, search</b></span></div>';
+  $('#shd').innerHTML = [['--shadow', 'var(--shadow)', 'Panel, card'], ['Card hover', '0 16px 40px rgba(61,78,245,0.16)', 'Card hover'], ['Dropdown', '0 20px 50px rgba(30,34,90,0.18)', 'Dropdown, calendar, select menu'], ['Dialog', '0 30px 80px rgba(13,13,30,0.35)', 'Dialog'], ['Primary glow', '0 8px 18px rgba(61,78,245,0.3)', 'Primary button']].map(function (r) {
+    return '<div style="display:flex;flex-direction:column;gap:8px;width:170px"><div class="sh-box" style="box-shadow:' + r[1] + '">' + r[0] + '</div><span class="spec">' + r[2] + '</span></div>';
+  }).join('');
+
+  /* ---------- buttons ---------- */
+  var H = STH;
+  grid('#g-btn', H, [
+    ['Primary', 'Medium 42 · <code>.mb .mb-p</code>', function (s) { return '<a href="#buttons" class="' + cls('mb mb-p', s) + '" onclick="return false">Send request</a>'; }, 'dis'],
+    ['Secondary', 'Medium 42 · <code>.mb .mb-s</code>', function (s) { return '<a href="#buttons" class="' + cls('mb mb-s', s) + '" onclick="return false">Cancel</a>'; }, 'dis'],
+    ['Danger', 'Medium 42 · <code>.mb .mb-d</code>', function (s) { return '<a href="#buttons" class="' + cls('mb mb-d', s) + '" onclick="return false">Reject</a>'; }, 'dis'],
+    ['With icon', 'Medium 42', function (s) { return '<a href="#buttons" class="' + cls('mb mb-p mb-ico', s) + '" onclick="return false">Continue ' + ARR + '</a>'; }, 'dis'],
+    ['Small', '36 · <code>.mb--sm</code>', function (s) { return '<a href="#buttons" class="' + cls('mb mb-p mb--sm', s) + '" onclick="return false">Apply</a>'; }, 'dis'],
+    ['Primary large', '54 · <code>.au-btn</code>', function (s) { return '<a href="#buttons" class="' + cls('au-btn', s) + '" style="width:100%;padding:0 10px;box-sizing:border-box;font-size:13px" onclick="return false">Continue ' + ARR.replace('<svg', '<svg width="16" height="16"') + '</a>'; }, 'dis'],
+    ['Secondary large', '54 · <code>.au-btn--s</code>', function (s) { return '<a href="#buttons" class="' + cls('au-btn au-btn--s', s) + '" style="width:100%;padding:0 10px;box-sizing:border-box;font-size:13px" onclick="return false">Use SSO</a>'; }, 'dis']
+  ]);
+  grid('#g-btn2', H, [
+    ['Link pill', '<code>.pill</code>', function (s) { return '<a href="#buttons" class="' + cls('pill', s) + '" style="margin:0" onclick="return false">Open queue</a>'; }],
+    ['Outline pill', '<code>.pill-s</code>', function (s) { return '<a href="#buttons" class="' + cls('pill-s', s) + '" style="margin:0" onclick="return false">View all →</a>'; }],
+    ['Arrow', '<code>.arrow</code>', function (s) { return '<span style="padding:8px;border-radius:18px;background:var(--soft);display:inline-flex"><span class="' + cls('arrow', s) + '" tabindex="0" style="background:var(--surface)">↗</span></span>'; }],
+    ['Icon button', '<code>.bell</code>', function (s) { return '<button type="button" class="' + cls('bell', s) + '" aria-label="Notifications">' + BELL + '</button>'; }],
+    ['Close', '<code>.mdl-h button</code>', function (s) { return '<div class="mdl-h" style="padding:0"><button type="button" class="' + s + '" aria-label="Close">×</button></div>'; }],
+    ['Text link', '<code>.lnk</code>', function (s) { return '<a href="#buttons" class="' + cls('lnk', s) + '" style="font-size:13px" onclick="return false">Forgot password?</a>'; }]
+  ]);
+
+  /* ---------- fields ---------- */
+  function fcell(label, html) { return '<div style="display:flex;flex-direction:column;gap:8px"><span class="sg-h">' + label + '</span>' + html + '</div>'; }
+  function large(cl, val, ph, extra, icon) {
+    return '<div class="au-f"><span class="au-fl">Email</span><label class="au-fi ' + cl + '">' + (icon || MAIL) + '<input type="text" ' + (val ? 'value="' + val + '"' : '') + ' placeholder="' + (ph || 'name@company.com') + '" ' + (extra || '') + '></label>' + (cl.indexOf('is-err') > -1 ? '<span class="fh err">Enter a valid email address</span>' : cl.indexOf('is-ok') > -1 ? '<span class="fh ok">Looks good</span>' : '') + '</div>';
+  }
+  $('#f-large').innerHTML = [
+    ['Default', large('', '')], ['Hover', large('is-hover', '')], ['Focus', large('is-focus', '')], ['Filled', large('', 'omar@ledger.example')],
+    ['Error', large('is-err', 'omar@')], ['Success', large('is-ok', 'omar@ledger.example')], ['Read-only', large('is-ro', 'omar@ledger.example', '', 'readonly')], ['Disabled', large('is-dis', 'omar@ledger.example', '', 'disabled')]
+  ].map(function (r) { return fcell(r[0], r[1]); }).join('');
+
+  function med(cl, val, ph, hint, extra) {
+    return '<label class="fld"><span class="fl">Reference</span><input class="ic-in ' + cl + '" type="text" ' + (val ? 'value="' + val + '"' : '') + ' placeholder="' + (ph || 'e.g. INV-20931') + '" ' + (extra || '') + '>' + (hint || '') + '</label>';
+  }
+  $('#f-med').innerHTML = [
+    ['Default', med('', '', '', '<span class="fh">Shown on the bank statement</span>')], ['Hover', med('is-hover', '', '')], ['Focus', med('is-focus', '', '')],
+    ['Filled', med('', 'INV-20931')], ['Error', med('is-err', 'INV 2093', '', '<span class="fh err">Use letters, digits and “-” only</span>')], ['Disabled', med('is-dis', 'INV-20931', '', '', 'disabled')]
+  ].map(function (r) { return fcell(r[0], r[1]); }).join('');
+
+  function sel(state, label, open, ph) {
+    var cl = 'sel' + (open ? ' open' : '') + (state === 'is-err' ? ' is-err' : '') + (state === 'is-dis' ? ' is-dis' : '');
+    var bcl = 'sel-b' + (state === 'is-hover' ? ' is-hover' : '') + (state === 'is-focus' ? ' is-focus' : '');
+    var opts = ['AED', 'HKD', 'USD'];
+    return '<label class="fld"><span class="fl">Currency</span><div class="' + cl + '" style="display:flex;width:100%"><button type="button" class="' + bcl + '" aria-haspopup="listbox" aria-expanded="' + !!open + '"><span class="sel-v' + (ph ? ' ph' : '') + '">' + label + '</span>' + CHEV + '</button><div class="sel-m" role="listbox">' +
+      opts.map(function (o) { return '<button type="button" class="sel-o" role="option" aria-selected="' + (o === 'AED') + '">' + o + CHK + '</button>'; }).join('') + '</div></div>' + (state === 'is-err' ? '<span class="fh err">Choose a currency</span>' : '') + '</label>';
+  }
+  $('#f-sel').innerHTML = [
+    ['Default', sel('', 'AED')], ['Hover', sel('is-hover', 'AED')], ['Focus', sel('is-focus', 'AED')],
+    ['Open', '<div data-pinned style="min-height:190px">' + sel('', 'AED', true) + '</div>'], ['Placeholder + error', sel('is-err', 'Select currency', false, true)], ['Disabled', sel('is-dis', 'AED')]
+  ].map(function (r) { return fcell(r[0], r[1]); }).join('');
+
+  var CAL = window.LedgerCal.icon;
+  function dfield(id, ph, cl) { return '<div class="dfield" id="' + id + '"><input class="ic-in ' + (cl || '') + '" readonly placeholder="' + ph + '" aria-label="' + ph + '"><button type="button" class="dfield-b' + (cl === 'is-hover' ? ' is-hover' : '') + '" aria-label="Open calendar">' + CAL + '</button></div>'; }
+  $('#f-misc').innerHTML = [
+    ['Textarea', '<label class="fld"><span class="fl">Basis for the action</span><textarea class="ic-in" rows="4" placeholder="Basis for the action…"></textarea><span class="fh">Recorded in the event history and the activity log</span></label>'],
+    ['Date field · single', '<label class="fld"><span class="fl">Value date</span>' + dfield('df1', 'Select date') + '</label>'],
+    ['Date field · range', '<label class="fld"><span class="fl">Period</span>' + dfield('df2', 'Select period') + '</label>']
+  ].map(function (r) { return fcell(r[0], r[1]); }).join('');
+  var T = LedgerCal.today(), DAY = LedgerCal.DAY;
+  LedgerCal.attach($('#df1'), { mode: 'single', max: T, start: T });
+  LedgerCal.attach($('#df2'), { mode: 'range', max: T, start: T - 6 * DAY, end: T });
+  $('#df2').classList.add('dfield--wide');
+
+  /* ---------- controls ---------- */
+  var CH6 = ['Unchecked', 'Hover', 'Focus', 'Checked', 'Checked + focus', 'Disabled'];
+  function ctl(id, rows) {
+    var h = '<div></div>' + CH6.map(function (x) { return '<div class="sg-h">' + x + '</div>'; }).join('');
+    rows.forEach(function (r) { h += '<div class="sg-l">' + r[0] + '<small>' + r[1] + '</small></div>' + r[2].map(function (c) { return '<div class="sg-c">' + c + '</div>'; }).join(''); });
+    $(id).innerHTML = h;
+  }
+  function cb(type, attrs) { return '<label class="chk"><input type="' + type + '" name="x' + Math.random() + '" ' + attrs + '></label>'; }
+  ctl('#g-ctl', [
+    ['Checkbox', '<code>input[type=checkbox]</code>', [cb('checkbox', ''), cb('checkbox', 'class="is-hover"'), cb('checkbox', 'class="is-focus"'), cb('checkbox', 'checked'), cb('checkbox', 'checked class="is-focus"'), cb('checkbox', 'disabled')]],
+    ['Radio', '<code>input[type=radio]</code>', [cb('radio', ''), cb('radio', 'class="is-hover"'), cb('radio', 'class="is-focus"'), cb('radio', 'checked'), cb('radio', 'checked class="is-focus"'), cb('radio', 'disabled')]],
+    ['Switch', '<code>.sw</code>', ['<span class="sw"><input type="checkbox" aria-label="Switch"><i></i></span>', '<span class="sw is-hover"><input type="checkbox" aria-label="Switch"><i></i></span>', '<span class="sw is-focus"><input type="checkbox" aria-label="Switch"><i></i></span>', '<span class="sw"><input type="checkbox" checked aria-label="Switch"><i></i></span>', '<span class="sw is-focus"><input type="checkbox" checked aria-label="Switch"><i></i></span>', '<span class="sw"><input type="checkbox" disabled aria-label="Switch"><i></i></span>']],
+    ['With label', '<code>.chk</code>', ['<label class="chk"><input type="checkbox"> Keep me signed in</label>', '', '', '<label class="chk"><input type="checkbox" checked> Keep me signed in</label>', '', '<label class="chk dis"><input type="checkbox" disabled> Keep me signed in</label>']]
+  ]);
+
+  /* ---------- chips ---------- */
+  $('#tags').innerHTML = [['', 'Awaiting funds'], ['tag--blue', 'Funds received'], ['tag--amber', 'Compliance review'], ['tag--pink', 'Under investigation'], ['tag--green', 'Completed'], ['tag--violet', 'Needs approval'], ['tag--dark', 'Dark']].map(function (t) { return '<span class="tag ' + t[0] + '">' + t[1] + '</span>'; }).join('');
+  var FH = ['Default', 'Hover', 'Focus', 'Selected'];
+  (function () {
+    var h = '<div></div>' + FH.map(function (x) { return '<div class="sg-h">' + x + '</div>'; }).join('');
+    h += '<div class="sg-l">Filter<small><code>.filter</code></small></div>' + ['', 'is-hover', 'is-focus', 'on'].map(function (s) { return '<div class="sg-c"><button type="button" class="' + cls('filter', s) + '">All transfers</button></div>'; }).join('');
+    $('#g-filter').innerHTML = h;
+  })();
+
+  /* ---------- nav ---------- */
+  (function () {
+    var ic = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/></svg>';
+    var rows = [['Default', 'nv', 'Transfers', ''], ['Hover', 'nv is-hover', 'Transfers', ''], ['Focus', 'nv is-focus', 'Transfers', ''], ['Active', 'nv on', 'Overview', ''], ['With counter', 'nv', 'Approvals', '<span class="nv-c">3</span>'], ['Active + counter', 'nv on', 'Approvals', '<span class="nv-c">3</span>'], ['Disabled', 'nv is-dis', 'Exports', '']];
+    $('#g-nav').innerHTML = rows.map(function (r) { return '<div class="sg-l">' + r[0] + '</div><div class="sg-c"><a href="#nav" class="' + r[1] + '" style="width:100%" onclick="return false">' + ic + '<span>' + r[2] + '</span>' + r[3] + '</a></div>'; }).join('');
+  })();
+
+  /* ---------- live behaviour ---------- */
+  // custom selects
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.sel-b'), o = e.target.closest('.sel-o'), s = e.target.closest('.sel');
+    document.querySelectorAll('.sel.open').forEach(function (x) { if (x !== s && !x.closest('[data-pinned]')) x.classList.remove('open'); });
+    if (b && s) { if (!s.classList.contains('is-dis')) s.classList.toggle('open'); }
+    else if (o && s) {
+      s.querySelectorAll('.sel-o').forEach(function (x) { x.setAttribute('aria-selected', x === o); });
+      var v = s.querySelector('.sel-v'); v.textContent = o.textContent.trim(); v.classList.remove('ph'); s.classList.remove('open', 'is-err');
+    }
+  });
+  // toast
+  $('#toast-try').addEventListener('click', function () {
+    var t = document.createElement('div'); t.className = 'toast'; t.textContent = 'Request sent for second approval.'; app.appendChild(t);
+    setTimeout(function () { t.remove(); }, 2600);
+  });
+  // sidebar scroll-spy
+  var links = [].slice.call(document.querySelectorAll('#toc a'));
+  var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  function spy() {
+    var y = window.scrollY + 120, cur = 0;
+    secs.forEach(function (s, i) { if (s && s.offsetTop <= y) cur = i; });
+    links.forEach(function (a, i) { a.classList.toggle('on', i === cur); });
+  }
+  window.addEventListener('scroll', spy, { passive: true }); spy();
+})();
+</script>
+</body>
+</html>
