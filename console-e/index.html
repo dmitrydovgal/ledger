@@ -198,6 +198,8 @@ html{scroll-behavior:auto}
 
 .arrow{transition:background .15s,color .15s,transform .15s;cursor:pointer}
 .arrow:hover,.arrow.is-hover{background:var(--blue);color:#fff}
+/* on blue cards the arrow stays white on hover (blue-on-blue would vanish) */
+[style*="#4656FF"] .arrow:hover,[style*="#4656FF"] .arrow.is-hover,[style*="background:var(--blue)"] .arrow:hover{background:#fff;color:var(--blue)}
 .arrow:active,.arrow.is-active{transform:scale(.92)}
 .arrow.is-focus{outline:2px solid var(--blue);outline-offset:2px}
 .arrow.is-dis{opacity:.4;pointer-events:none}
